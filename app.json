@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "LifeQuest RPG",
+    "slug": "lifequest-rpg",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lifequest.rpg",
+      "buildNumber": "1.0.0",
+      "infoPlist": {
+        "NSCameraUsageDescription": "LifeQuest necesita acceso a la cámara para verificar la completación de hábitos con fotos.",
+        "NSPhotoLibraryUsageDescription": "LifeQuest necesita acceso a la galería para seleccionar fotos de verificación.",
+        "NSHealthShareUsageDescription": "LifeQuest necesita acceso a tus datos de salud para verificar automáticamente la completación de hábitos físicos.",
+        "NSHealthUpdateUsageDescription": "LifeQuest necesita actualizar tus datos de salud para sincronizar tu progreso.",
+        "UIBackgroundModes": ["remote-notification"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.lifequest.rpg",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "CAMERA_ROLL",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACTIVITY_RECOGNITION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "*.lifequest.app",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff",
+          "defaultChannel": "lifequest-default",
+          "sounds": [
+            "./assets/sounds/notification.wav"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "LifeQuest necesita acceso a tu galería para verificar la completación de hábitos.",
+          "cameraPermission": "LifeQuest necesita acceso a la cámara para verificar la completación de hábitos."
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "LifeQuest usa Face ID para proteger tus datos de juego."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    },
+    "owner": "lifequest-team",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/your-project-id",
+      "enabled": true,
+      "fallbackToCacheTimeout": 30000
+    }
+  }
+}
